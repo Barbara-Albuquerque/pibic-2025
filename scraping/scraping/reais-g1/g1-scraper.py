@@ -9,12 +9,13 @@ Etapas:
        de 20 resultados, até MAX_RESULTS por termo;
     2. mantém só notícias do G1 (sem vídeos) com corpo;
     3. remove duplicatas e textos vazios;
-    4. salva g1_judiciario_<data>_clean_fullterms.csv no
-       diretório de execução.
+    4. salva g1_judiciario_<data>_clean_fullterms.csv em
+       scraping/scraping/reais-g1/clean/.
 """
 
 import time
 from datetime import date
+from pathlib import Path
 
 import pandas as pd
 import requests
@@ -290,13 +291,16 @@ print(df.shape)
 # SALVAR CSV
 # =========================================================
 
-# Salvo no diretório de execução (mover depois para
-# scraping/reais-g1/clean)
+# Raiz do projeto (pibic-2025): scraping/scraping/reais-g1/ -> pibic-2025/
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+CLEAN_DIR = PROJECT_ROOT / "scraping" / "scraping" / "reais-g1" / "clean"
+CLEAN_DIR.mkdir(parents=True, exist_ok=True)
+
 today = date.today()
-name_file = f"g1_judiciario_{today}_clean_fullterms.csv"
+output_path = CLEAN_DIR / f"g1_judiciario_{today}_clean_fullterms.csv"
 
 df.to_csv(
-    name_file,
+    output_path,
     encoding="utf-8",
     index=False,
 )
