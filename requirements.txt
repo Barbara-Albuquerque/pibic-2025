@@ -1,0 +1,17 @@
+# Coleta, filtragem e merging (scraping/)
+pandas
+requests
+beautifulsoup4
+
+# Experimentos de classificação (classification/)
+numpy
+scikit-learn
+nltk
+matplotlib
+tqdm
+torch
+transformers
+accelerate
+
+# Para abrir e rodar o notebook localmente
+jupyter
