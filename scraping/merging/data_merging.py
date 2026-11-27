@@ -5,7 +5,7 @@ Une as notícias falsas e reais revisadas manualmente em um
 único dataset balanceado.
 
 Etapas:
-    1. lê os CSVs *_filtradas_manually.csv;
+    1. lê os CSVs *_filtradas_manual.csv;
     2. padroniza as colunas (o texto das reais é o subtitle);
     3. remove textos nulos, vazios, curtos (< MIN_WORDS
        palavras) e duplicados;
@@ -31,22 +31,19 @@ RANDOM_STATE = 42
 # CAMINHOS
 # =========================================================
 
-# Pasta onde este script está
-SCRIPT_DIR = Path(__file__).resolve().parent
-
-# Raiz do projeto (fake-jus-data-scraping)
-PROJECT_DIR = SCRIPT_DIR.parent
+# Raiz do projeto (pibic-2025): scraping/merging/ -> pibic-2025/
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 # Pasta dos CSVs filtrados (saída do data_filtering.py,
 # depois da revisão manual)
-INPUT_DIR = PROJECT_DIR / "filtering" / "filtered_datasets"
+INPUT_DIR = PROJECT_ROOT / "scraping" / "filtering" / "filtered_datasets"
 
 # Arquivos de entrada
-FAKE_CSV = INPUT_DIR / "fakes_filtradas_manually.csv"
-TRUE_CSV = INPUT_DIR / "reais_filtradas_manually.csv"
+FAKE_CSV = INPUT_DIR / "fakes_filtradas_manual.csv"
+TRUE_CSV = INPUT_DIR / "reais_filtradas_manual.csv"
 
 # Pasta de saída
-OUTPUT_DIR = SCRIPT_DIR / "merged_data"
+OUTPUT_DIR = PROJECT_ROOT / "scraping" / "merging" / "merged_data"
 
 # Dataset final balanceado (fakes + reais)
 OUTPUT_CSV = OUTPUT_DIR / "dataset_final_judiciario.csv"
@@ -61,11 +58,8 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 # CONFERIR CAMINHOS
 # =========================================================
 
-print("\nPASTA DO SCRIPT:")
-print(SCRIPT_DIR)
-
 print("\nRAIZ DO PROJETO:")
-print(PROJECT_DIR)
+print(PROJECT_ROOT)
 
 print("\nCSV DE FAKES:")
 print(FAKE_CSV)
