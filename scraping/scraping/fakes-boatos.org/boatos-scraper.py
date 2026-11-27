@@ -17,6 +17,7 @@ import os
 import re
 import unicodedata
 from datetime import date
+from pathlib import Path
 
 import pandas as pd
 import requests
@@ -95,10 +96,13 @@ SEARCH_TERMS = [
     "procuradoras de justiça",
 ]
 
-# Pastas de saída (relativas ao diretório de execução;
-# rodar a partir da raiz fake-jus-data-scraping)
-RAW_DIR = "scraping/fakes-boatos.org/raw"
-CLEAN_DIR = "scraping/fakes-boatos.org/clean"
+# Raiz do projeto (pibic-2025): scraping/scraping/fakes-boatos.org/ -> pibic-2025/
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
+# Pastas de saída (funciona de qualquer diretório de execução)
+BOATOS_DIR = PROJECT_ROOT / "scraping" / "scraping" / "fakes-boatos.org"
+RAW_DIR = BOATOS_DIR / "raw"
+CLEAN_DIR = BOATOS_DIR / "clean"
 
 os.makedirs(RAW_DIR, exist_ok=True)
 os.makedirs(CLEAN_DIR, exist_ok=True)

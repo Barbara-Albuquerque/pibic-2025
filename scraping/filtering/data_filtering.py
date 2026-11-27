@@ -30,15 +30,13 @@ import pandas as pd
 # CAMINHOS
 # =========================================================
 
-# Pasta onde este script está
-SCRIPT_DIR = Path(__file__).resolve().parent
-
-# Raiz do projeto (fake-jus-data-scraping)
-PROJECT_DIR = SCRIPT_DIR.parent
+# Raiz do projeto (pibic-2025): scraping/filtering/ -> pibic-2025/
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 # Dataset de notícias falsas
 FAKE_INPUT_CSV = (
-    PROJECT_DIR
+    PROJECT_ROOT
+    / "scraping"
     / "scraping"
     / "fakes-boatos.org"
     / "clean"
@@ -47,7 +45,8 @@ FAKE_INPUT_CSV = (
 
 # Dataset de notícias reais
 REAL_INPUT_CSV = (
-    PROJECT_DIR
+    PROJECT_ROOT
+    / "scraping"
     / "scraping"
     / "reais-g1"
     / "clean"
@@ -55,7 +54,7 @@ REAL_INPUT_CSV = (
 )
 
 # Pasta onde os datasets filtrados serão salvos
-OUTPUT_DIR = SCRIPT_DIR / "filtered_datasets"
+OUTPUT_DIR = PROJECT_ROOT / "scraping" / "filtering" / "filtered_datasets"
 
 FAKE_OUTPUT_CSV = OUTPUT_DIR / "fakes_filtradas.csv"
 REAL_OUTPUT_CSV = OUTPUT_DIR / "reais_filtradas.csv"
