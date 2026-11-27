@@ -1,0 +1,9 @@
+experimento,modelo,best_params,best_cv_f1
+Experimento 1 — Texto bruto,SVM,"{""C"": 3.0, ""kernel"": ""rbf""}",0.9854062112629152
+Experimento 1 — Texto bruto,Random Forest,"{""max_features"": ""sqrt"", ""n_estimators"": 200}",0.9782469282360899
+Experimento 1 — Texto bruto,Gradient Boosting,"{""learning_rate"": 0.3, ""n_estimators"": 500}",0.9826758394230609
+Experimento 1 — Texto bruto,Naive Bayes,"{""var_smoothing"": 1e-11}",0.9620066849246769
+Experimento 2 — Lowercase + stopwords removidas,SVM,"{""C"": 2.0, ""kernel"": ""rbf""}",0.9670520640474747
+Experimento 2 — Lowercase + stopwords removidas,Random Forest,"{""max_features"": ""sqrt"", ""n_estimators"": 200}",0.9546979509555724
+Experimento 2 — Lowercase + stopwords removidas,Gradient Boosting,"{""learning_rate"": 0.3, ""n_estimators"": 500}",0.9619808447896723
+Experimento 2 — Lowercase + stopwords removidas,Naive Bayes,"{""var_smoothing"": 1e-11}",0.93579644670362
